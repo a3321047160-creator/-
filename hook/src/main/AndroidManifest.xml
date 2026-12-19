@@ -1,0 +1,20 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:label="补丁日期测试 Hook">
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true"/>
+
+        <meta-data
+            android:name="xposeddescription"
+            android:value="自建测试应用的补丁日期读取测试"/>
+
+        <meta-data
+            android:name="xposedminversion"
+            android:value="82"/>
+
+    </application>
+
+</manifest>
