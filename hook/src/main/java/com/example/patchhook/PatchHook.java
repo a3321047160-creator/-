@@ -23,6 +23,10 @@ public class PatchHook implements IXposedHookLoadPackage {
             return;
         }
 
+        XposedBridge.log(
+            "PatchHook: test app process started"
+        );
+
         XposedHelpers.findAndHookMethod(
             "android.os.SystemProperties",
             null,
@@ -39,6 +43,10 @@ public class PatchHook implements IXposedHookLoadPackage {
                         && "ro.build.version.security_patch"
                             .equals(hookParam.args[0])) {
 
+                        XposedBridge.log(
+                            "PatchHook: security patch property intercepted"
+                        );
+
                         hookParam.setResult(TEST_DATE);
                     }
                 }
@@ -46,7 +54,7 @@ public class PatchHook implements IXposedHookLoadPackage {
         );
 
         XposedBridge.log(
-            "PatchHook loaded for test application"
+            "PatchHook: SystemProperties hook installed"
         );
     }
 }
