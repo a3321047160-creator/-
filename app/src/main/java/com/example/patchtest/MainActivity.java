@@ -46,15 +46,38 @@ public class MainActivity extends Activity {
             property = "读取失败：" + t;
         }
 
+        TextView diagnostic = new TextView(this);
+        diagnostic.setTextSize(16);
+
+        String fieldValue;
+
+        try {
+            Class<?> versionClass = Class.forName(
+                "android.os.Build$VERSION"
+            );
+
+            Object value = versionClass.getField(
+                "SECURITY_PATCH"
+            ).get(null);
+
+            fieldValue = String.valueOf(value);
+
+        } catch (Throwable t) {
+            fieldValue = "字段诊断失败：" + t;
+        }
+
         result.setText(
-            "Build.VERSION.SECURITY_PATCH：\n"
+            "① Build.VERSION.SECURITY_PATCH：\n"
             + Build.VERSION.SECURITY_PATCH
-            + "\n\nSystemProperties：\n"
+            + "\n\n② SystemProperties：\n"
             + property
+            + "\n\n③ 反射读取 SECURITY_PATCH：\n"
+            + fieldValue
         );
 
         layout.addView(title);
         layout.addView(result);
+        layout.addView(diagnostic);
 
         setContentView(layout);
     }
