@@ -24,7 +24,7 @@ public class PatchHook implements IXposedHookLoadPackage {
         }
 
         XposedBridge.log(
-            "PatchHook: test app process started"
+            "PatchHook: test application loaded"
         );
 
         XposedHelpers.findAndHookMethod(
@@ -43,11 +43,11 @@ public class PatchHook implements IXposedHookLoadPackage {
                         && "ro.build.version.security_patch"
                             .equals(hookParam.args[0])) {
 
-                        XposedBridge.log(
-                            "PatchHook: security patch property intercepted"
-                        );
-
                         hookParam.setResult(TEST_DATE);
+
+                        XposedBridge.log(
+                            "PatchHook: simulated date returned"
+                        );
                     }
                 }
             }
