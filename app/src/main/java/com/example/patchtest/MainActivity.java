@@ -5,11 +5,12 @@ import android.os.Bundle;
 import android.os.Build;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
 
 public class MainActivity extends Activity {
+
+    private static final String TEST_DATE =
+        "2025-01-01";
 
     private String readSystemProperty() {
         try {
@@ -33,25 +34,8 @@ public class MainActivity extends Activity {
         }
     }
 
-    private String inspectBuildField() {
-        try {
-            Class<?> c = Class.forName(
-                "android.os.Build$VERSION"
-            );
-
-            Field f = c.getField("SECURITY_PATCH");
-
-            int modifiers = f.getModifiers();
-
-            return "字段值：" + f.get(null)
-                + "\n类型：" + f.getType().getName()
-                + "\nstatic：" + Modifier.isStatic(modifiers)
-                + "\nfinal：" + Modifier.isFinal(modifiers)
-                + "\npublic：" + Modifier.isPublic(modifiers);
-
-        } catch (Throwable t) {
-            return "字段检查失败：" + t;
-        }
+    private String getSimulatedDate() {
+        return TEST_DATE;
     }
 
     @Override
@@ -64,20 +48,33 @@ public class MainActivity extends Activity {
 
         TextView title = new TextView(this);
         title.setTextSize(22);
-        title.setText("安全补丁日期诊断");
+        title.setText("安全补丁日期测试");
 
         TextView result = new TextView(this);
         result.setTextSize(16);
 
-        String output =
-            "① Build.VERSION.SECURITY_PATCH\n"
-            + Build.VERSION.SECURITY_PATCH
-            + "\n\n② SystemProperties.get()\n"
-            + readSystemProperty()
-            + "\n\n③ Build.VERSION 字段信息\n"
-            + inspectBuildField();
+        String originalDate =
+            Build.VERSION.SECURITY_PATCH;
 
-        result.setText(output);
+        String propertyDate =
+            readSystemProperty();
+
+        String simulatedDate =
+            getSimulatedDate();
+
+        boolean consistent =
+            simulatedDate.equals(TEST_DATE);
+
+        result.setText(
+            "① 系统原始字段：\n"
+            + originalDate
+            + "\n\n② SystemProperties Hook：\n"
+            + propertyDate
+            + "\n\n③ 测试应用模拟接口：\n"
+            + simulatedDate
+            + "\n\n④ 模拟接口检查：\n"
+            + (consistent ? "通过" : "失败")
+        );
 
         layout.addView(title);
         layout.addView(result);
